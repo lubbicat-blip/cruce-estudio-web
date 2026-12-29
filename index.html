@@ -31,9 +31,34 @@
 
   <header class="navbar">
     <div class="container nav-container">
-      <a href="#inicio" class="logo">
-        <img src="assets/branding/logo-cruce.jpg" alt="Cruce Estudio" height="36">
-        <span>CRUCE ESTUDIO</span>
+      <a href="#inicio" class="logo" aria-label="Cruce Estudio - Inicio">
+        <svg id="cruce-symbol" class="logo-svg" width="54" height="54" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+          <circle class="logo-circle" cx="60" cy="60" r="56" fill="#4D4D4D"/>
+          <g class="logo-beams" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <polygon points="60,55 104,55 108,60 60,60"/>
+            <polygon points="60,60 108,60 104,65 60,65"/>
+            <polygon points="104,55 108,60 104,65 100,60"/>
+            <polygon points="30,55 56,55 59,60 27,60"/>
+            <polygon points="27,60 59,60 56,65 30,65"/>
+            <polygon points="30,55 27,60 30,65 33,60"/>
+            <polygon points="56,58 31,18 36,15 60,55"/>
+            <polygon points="60,55 36,15 41,18 63,53"/>
+            <polygon points="31,18 36,15 41,18 36,21"/>
+            <polygon points="60,65 76,88 71,91 56,67"/>
+            <polygon points="63,63 79,86 76,88 60,65"/>
+            <polygon points="71,91 76,88 79,86 74,89"/>
+            <polygon points="60,55 72,36 77,39 64,58"/>
+            <polygon points="56,53 68,34 72,36 60,55"/>
+            <polygon points="68,34 72,36 77,39 73,37"/>
+            <polygon points="56,60 31,102 36,105 60,63"/>
+            <polygon points="60,63 36,105 41,102 64,65"/>
+            <polygon points="31,102 36,105 41,102 36,99"/>
+          </g>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">CRUCE ESTUDIO</span>
+          <span class="logo-sub">Arquitectura &amp; Normativa</span>
+        </div>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#inicio">Inicio</a>
@@ -197,7 +222,7 @@
       </div>
     </section>
 
-    <!-- Sección Equipo -->
+    <!-- Sección Equipo con Socios Directores -->
     <section id="equipo" class="section">
       <div class="container">
         <div class="section-header">
@@ -208,16 +233,19 @@
 
         <div class="team-grid">
           <div class="team-card">
-            <h3>Dirección de Arquitectura y Normativa</h3>
-            <p>Especialistas en zonificación clínica (COFEPRIS), accesibilidad y optimización de metros cuadrados rentables.</p>
+            <span class="card-tag">Socio Director</span>
+            <h3>Arq. Angel Rivero Moreno</h3>
+            <p>Dirección de arquitectura, viabilidad inmobiliaria y supervisión ejecutiva de obra a libro abierto en CDMX y Bajío.</p>
           </div>
           <div class="team-card">
-            <h3>Coordinación de Ingenierías (MEP)</h3>
-            <p>Cálculo y validación de cargas eléctricas, HVAC, gases medicinales, voz/datos y sistemas contra incendio.</p>
+            <span class="card-tag">Socia Directora</span>
+            <h3>Arq. María Rivero-Moreno</h3>
+            <p>Especialista en normativa sanitaria (COFEPRIS), zonificación clínica, flujos operativos y diseño funcional.</p>
           </div>
           <div class="team-card">
-            <h3>Residencia y Control Presupuestal</h3>
-            <p>Auditoría de estimaciones, control de bitácora en obra y verificación de calidad en manufactura local.</p>
+            <span class="card-tag">Socio Director</span>
+            <h3>Arq. Ignacio Reyes Solís</h3>
+            <p>Coordinación de ingenierías (MEP), desarrollo de planos ejecutivos en BIM y control presupuestal con proveedores auditados.</p>
           </div>
         </div>
       </div>
@@ -312,9 +340,14 @@
 
   <footer class="footer">
     <div class="container footer-content">
-      <div class="footer-brand">
-        <strong>CRUCE ESTUDIO</strong>
-        <span>Arquitectura Técnica, Normativa y Supervisión de Obra</span>
+      <div class="footer-brand footer-brand-logo">
+        <svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true">
+          <use href="#cruce-symbol"></use>
+        </svg>
+        <div class="footer-brand-text">
+          <strong>CRUCE ESTUDIO</strong>
+          <span>Arquitectura Técnica, Normativa y Supervisión de Obra</span>
+        </div>
       </div>
       <div class="footer-links">
         <a href="#inicio">Inicio</a>
@@ -332,4 +365,3 @@
   <script src="js/main.js"></script>
 </body>
 </html>
-
