@@ -1,0 +1,10 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const burger = document.querySelector(".burger");
+  const links = document.querySelector(".links");
+
+  if (burger && links) {
+    burger.addEventListener("click", () => {
+      links.classList.toggle("open");
+    });
+  }
+});

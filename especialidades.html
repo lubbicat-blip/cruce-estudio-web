@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Especialidades | Cruce Estudio</title>
+  
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -12,6 +14,10 @@
     document,'script','https://facebook.net');
     fbq('init', '452017688998261'); fbq('track', 'PageView');
   </script>
+
+  <!-- Hoja de estilos unificada -->
+  <link rel="stylesheet" href="css/styles.css" />
+
   <style>
     :root { --bg:#F6F4EF; --card:#FFF; --dark:#161615; --text:#1C1B1A; --muted:#5C5A55; --line:#DFDCD4; --accent:#A06D3B; --soft:#EFE6DC; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -31,8 +37,10 @@
     .btn-dark { background:var(--dark); color:#FFF; }
     .btn-dark:hover { background:var(--accent); }
     .blk { padding:76px 0; }
+    .blk-alt { padding:64px 0; border-top:1px solid var(--line); }
     .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); background:var(--soft); padding:5px 11px; border-radius:3px; margin-bottom:14px; }
     h1 { font-size:clamp(30px,4vw,44px); font-weight:300; line-height:1.15; margin-bottom:14px; }
+    h2.sec-title { font-size:clamp(24px,3vw,32px); font-weight:400; line-height:1.2; margin-bottom:12px; }
     .sub { color:var(--muted); font-size:16px; max-width:680px; margin-bottom:44px; }
     .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:30px; }
@@ -40,34 +48,36 @@
     .card h2 { font-size:20px; margin:10px 0 12px; }
     .card p { font-size:14.5px; color:var(--muted); margin-bottom:16px; }
     .card ul { padding-left:18px; font-size:13.5px; color:var(--text); display:grid; gap:6px; }
+    
+    /* Galería de Planos y Proyectos */
+    .grid-casos { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:32px; }
+    .caso-card { background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+    .caso-img { width:100%; height:240px; object-fit:cover; display:block; background:#EAE6DD; border-bottom:1px solid var(--line); }
+    .caso-body { padding:24px; }
+    .caso-meta { display:flex; justify-content:space-between; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .caso-body h3 { font-size:18px; margin-bottom:8px; color:var(--text); }
+    .caso-body p { font-size:14px; color:var(--muted); }
+
     .foot { border-top:1px solid var(--line); padding:30px 0; font-size:13px; color:var(--muted); }
     .flex { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    @media(max-width:820px){ .grid3{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
+    @media(max-width:820px){ .grid3,.grid-casos{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
   </style>
 </head>
 <body>
-  <div class="top">
+  <header class="top">
     <div class="wrap nav">
       <a href="index.html" class="logo">
-        <svg viewBox="0 0 100 100" width="36" height="36" fill="none" style="flex-shrink:0;">
-          <rect x="4" y="4" width="92" height="92" fill="#F6F4EF" stroke="#161615" stroke-width="4"/>
-          <line x1="50" y1="14" x2="50" y2="86" stroke="#161615" stroke-width="5"/>
-          <line x1="14" y1="50" x2="86" y2="50" stroke="#161615" stroke-width="5"/>
-          <circle cx="31" cy="31" r="12" fill="#D93018"/>
-          <circle cx="69" cy="31" r="10" fill="#F4B400"/>
-          <rect x="20" y="59" width="21" height="21" fill="#185ABC"/>
-          <circle cx="69" cy="69" r="7.5" fill="#161615"/>
-        </svg>
+        <img src="assets/branding/logo-cruce.png" alt="Logo Cruce Estudio" width="38" height="38" style="border-radius:50%; object-fit:cover; flex-shrink:0;" />
         Cruce Estudio
       </a>
-      <div class="links">
+      <nav class="links">
         <a href="index.html">Inicio</a>
         <a href="especialidades.html" class="active">Especialidades</a>
         <a href="modelo.html">Modelo y Brókeres</a>
         <a href="equipo.html">Equipo y Contacto</a>
-      </div>
+      </nav>
       <a href="equipo.html#contacto" class="btn btn-dark nav-cta" style="padding:9px 16px;font-size:13px;">Solicitar diagnóstico</a>
-      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">&#9776;</button>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
     </div>
     <div id="mob" class="mob-menu">
       <a href="index.html">Inicio</a>
@@ -76,60 +86,102 @@
       <a href="equipo.html">Equipo y Contacto</a>
       <a href="equipo.html#contacto" class="btn btn-dark" style="text-align:center;">Solicitar diagnóstico</a>
     </div>
-  </div>
+  </header>
 
-  <div class="blk">
-    <div class="wrap">
-      <span class="tag">Verticales de Atención</span>
-      <h1>Tres sectores donde la precisión técnica protege tu inversión</h1>
-      <p class="sub">Reconvertimos espacios comerciales y corporativos vacantes en CDMX y el Bajío con ingeniería de detalle y cumplimiento normativo estricto.</p>
+  <main>
+    <!-- VERTICALES -->
+    <section class="blk">
+      <div class="wrap">
+        <span class="tag">Verticales de Atención</span>
+        <h1>Tres sectores donde la precisión técnica protege tu inversión</h1>
+        <p class="sub">Reconvertimos espacios comerciales y corporativos vacantes en <strong>CDMX y el Bajío</strong> con ingeniería de detalle y cumplimiento normativo estricto.</p>
 
-      <div class="grid3">
-        <div class="card">
-          <span>01 / SECTOR SALUD</span>
-          <h2>Salud y Clínicas (COFEPRIS)</h2>
-          <p>Consultorios, clínicas ambulatorias y centros especializados diseñados bajo normativa sanitaria vigente para evitar rechazos de licencia y retrabajos.</p>
-          <ul>
-            <li>Cumplimiento NOM y requisitos COFEPRIS</li>
-            <li>Flujos médicos limpios y controlados</li>
-            <li>Instalaciones eléctricas y gases medicinales</li>
-          </ul>
-        </div>
+        <div class="grid3">
+          <div class="card">
+            <span>01 / SECTOR SALUD</span>
+            <h2>Salud y Clínicas (COFEPRIS)</h2>
+            <p>Consultorios, clínicas ambulatorias y centros especializados diseñados bajo normativa sanitaria vigente para evitar rechazos de licencia y retrabajos.</p>
+            <ul>
+              <li>Cumplimiento NOM y requisitos COFEPRIS</li>
+              <li>Flujos médicos limpios y controlados</li>
+              <li>Instalaciones eléctricas y gases medicinales</li>
+            </ul>
+          </div>
 
-        <div class="card">
-          <span>02 / RETAIL Y EXPANSIÓN</span>
-          <h2>Comercio y Franquicias</h2>
-          <p>Adaptación de manuales de marca a locales en obra gris, optimización operativa y control de ruta crítica para aperturas en plazas del Bajío.</p>
-          <ul>
-            <li>Tropicalización de manuales de marca</li>
-            <li>Adecuación de locales en obra gris</li>
-            <li>Cumplimiento estricto de fecha de apertura</li>
-          </ul>
-        </div>
+          <div class="card">
+            <span>02 / RETAIL Y EXPANSIÓN</span>
+            <h2>Comercio y Franquicias</h2>
+            <p>Adaptación de manuales de marca a locales en obra gris, optimización operativa y control de ruta crítica para aperturas en plazas de CDMX y el Bajío.</p>
+            <ul>
+              <li>Tropicalización de manuales de marca</li>
+              <li>Adecuación de locales en obra gris</li>
+              <li>Cumplimiento estricto de fecha de apertura</li>
+            </ul>
+          </div>
 
-        <div class="card">
-          <span>03 / CORPORATIVO</span>
-          <h2>Oficinas y Showrooms</h2>
-          <p>Reconversión de espacios corporativos y de exhibición con presupuestos a libro abierto, planos de taller y fabricación local supervisada.</p>
-          <ul>
-            <li>Presupuesto transparente a libro abierto</li>
-            <li>Planos de taller BIM para manufactura local</li>
-            <li>Supervisión técnica sin indirectos inflados</li>
-          </ul>
+          <div class="card">
+            <span>03 / CORPORATIVO</span>
+            <h2>Oficinas y Showrooms</h2>
+            <p>Reconversión de espacios corporativos y de exhibición con presupuestos a libro abierto, planos de taller y fabricación local supervisada.</p>
+            <ul>
+              <li>Presupuesto transparente a libro abierto</li>
+              <li>Planos de taller BIM para manufactura local</li>
+              <li>Supervisión técnica sin indirectos inflados</li>
+            </ul>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:44px;text-align:center;">
-        <a href="modelo.html" class="btn btn-dark">Conocer el Modelo Operativo y Diagnóstico &rarr;</a>
+    <!-- EJEMPLOS DE PLANOS Y PROYECTOS REALIZADOS -->
+    <section class="blk-alt">
+      <div class="wrap">
+        <span class="tag">Validación Técnica y Ejecución</span>
+        <h2 class="sec-title">Ejemplos de Ingeniería BIM y Espacios Adecuados</h2>
+        <p class="sub" style="margin-bottom:24px;">Muestra de nuestros entregables de diagnóstico previo a renta, planos de taller y reconversión de locales comerciales.</p>
+
+        <div class="grid-casos">
+          <!-- Tarjeta 1: Plano Técnico -->
+          <article class="caso-card">
+            <img src="assets/planos/ejemplo-plano-bim.jpg" alt="Plano técnico BIM y distribución sanitaria" class="caso-img" loading="lazy" />
+            <div class="caso-body">
+              <div class="caso-meta">
+                <span>Entregable Diagnóstico</span>
+                <span>Ingeniería &amp; COFEPRIS</span>
+              </div>
+              <h3>Layout Normativo y Planos de Taller BIM</h3>
+              <p>Validación de flujos médicos, instalaciones hidráulicas y eléctricas en espacio en obra gris antes de firmar contrato de arrendamiento.</p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Foto de Obra / Proyecto -->
+          <article class="caso-card">
+            <img src="assets/proyectos/ejemplo-proyecto-obra.jpg" alt="Espacio comercial y clínico adecuado" class="caso-img" loading="lazy" />
+            <div class="caso-body">
+              <div class="caso-meta">
+                <span>Reconversión Ejecutada</span>
+                <span>CDMX y El Bajío</span>
+              </div>
+              <h3>Adecuación Integral a Libro Abierto</h3>
+              <p>Supervisión de obra mediante licitación transparente con contratistas locales auditados, logrando apertura en tiempo y sin sobrecostos.</p>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:44px;text-align:center;">
+          <a href="modelo.html" class="btn btn-dark">Conocer el Modelo Operativo y Diagnóstico &rarr;</a>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="foot">
+  <footer class="foot">
     <div class="wrap flex">
       <span>&copy; 2026 Cruce Estudio &bull; Av. Paseo de la Reforma 229, Piso 2, CDMX</span>
       <span>info@cruceestudio.mx</span>
     </div>
-  </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

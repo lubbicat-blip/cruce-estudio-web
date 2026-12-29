@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Equipo y Contacto | Cruce Estudio</title>
+  
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -12,6 +14,10 @@
     document,'script','https://connect.facebook.' + 'net/en_US/fbevents.js');
     fbq('init', '452017688998261'); fbq('track', 'PageView');
   </script>
+
+  <!-- Hoja de estilos unificada -->
+  <link rel="stylesheet" href="css/styles.css" />
+
   <style>
     :root { --bg:#F6F4EF; --card:#FFF; --dark:#161615; --text:#1C1B1A; --muted:#5C5A55; --line:#DFDCD4; --accent:#A06D3B; --soft:#EFE6DC; --wa:#1E7E48; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -42,35 +48,28 @@
     .card span { font-family:monospace; color:var(--accent); font-weight:700; font-size:12px; }
     .card h2 { font-size:20px; margin:10px 0; }
     .card p { font-size:14px; color:var(--muted); margin-bottom:18px; }
-    .cta { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:44px 28px; max-width:740px; margin:0 auto; text-align:center; }
+    .cta { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:44px 28px; max-width:780px; margin:0 auto; text-align:center; }
+    .broker-alert { display:none; background:var(--soft); border:1px solid var(--accent); color:var(--text); padding:14px 18px; border-radius:4px; margin-bottom:22px; font-size:14px; }
     .foot { border-top:1px solid var(--line); padding:30px 0; font-size:13px; color:var(--muted); }
     .flex { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
     @media(max-width:820px){ .grid3{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
   </style>
 </head>
 <body>
-  <div class="top">
+  <header class="top">
     <div class="wrap nav">
       <a href="index.html" class="logo">
-        <svg viewBox="0 0 100 100" width="36" height="36" fill="none" style="flex-shrink:0;">
-          <rect x="4" y="4" width="92" height="92" fill="#F6F4EF" stroke="#161615" stroke-width="4"/>
-          <line x1="50" y1="14" x2="50" y2="86" stroke="#161615" stroke-width="5"/>
-          <line x1="14" y1="50" x2="86" y2="50" stroke="#161615" stroke-width="5"/>
-          <circle cx="31" cy="31" r="12" fill="#D93018"/>
-          <circle cx="69" cy="31" r="10" fill="#F4B400"/>
-          <rect x="20" y="59" width="21" height="21" fill="#185ABC"/>
-          <circle cx="69" cy="69" r="7.5" fill="#161615"/>
-        </svg>
+        <img src="assets/branding/logo-cruce.png" alt="Logo Cruce Estudio" width="38" height="38" style="border-radius:50%; object-fit:cover; flex-shrink:0;" />
         Cruce Estudio
       </a>
-      <div class="links">
+      <nav class="links">
         <a href="index.html">Inicio</a>
         <a href="especialidades.html">Especialidades</a>
         <a href="modelo.html">Modelo y Brókeres</a>
         <a href="equipo.html" class="active">Equipo y Contacto</a>
-      </div>
+      </nav>
       <a href="#contacto" class="btn btn-dark nav-cta" style="padding:9px 16px;font-size:13px;">Solicitar diagnóstico</a>
-      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">&#9776;</button>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
     </div>
     <div id="mob" class="mob-menu">
       <a href="index.html">Inicio</a>
@@ -79,80 +78,89 @@
       <a href="equipo.html" style="font-weight:700;">Equipo y Contacto</a>
       <a href="#contacto" class="btn btn-dark" style="text-align:center;">Solicitar diagnóstico</a>
     </div>
-  </div>
+  </header>
 
-  <div class="blk">
-    <div class="wrap">
-      <span class="tag">Liderazgo Técnico</span>
-      <h1>Equipo Directivo</h1>
-      <div class="grid3">
-        <div class="card">
-          <div>
-            <span>DIRECCIÓN EJECUTIVA</span>
-            <h2>Ángel Rivero Moreno</h2>
-            <p>Estrategia comercial, desarrollo de negocio y alianzas con brókeres inmobiliarios en CDMX y el Bajío.</p>
+  <main>
+    <section class="blk">
+      <div class="wrap">
+        <span class="tag">Liderazgo Técnico</span>
+        <h1>Equipo Directivo</h1>
+        <div class="grid3">
+          <div class="card">
+            <div>
+              <span>DIRECCIÓN EJECUTIVA</span>
+              <h2>Ángel Rivero Moreno</h2>
+              <p>Estrategia comercial, desarrollo de negocio y alianzas con brókeres inmobiliarios en CDMX y el Bajío.</p>
+            </div>
+            <a id="li-angel" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
           </div>
-          <a id="li-angel" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
-        </div>
 
-        <div class="card">
-          <div>
-            <span>ARQUITECTURA Y GESTIÓN PMI</span>
-            <h2>María Rivero-Moreno</h2>
-            <p>Arquitecta especializada en estrategia de espacios comerciales, administración de proyectos (PMI) y desarrollo inmobiliario.</p>
+          <div class="card">
+            <div>
+              <span>ARQUITECTURA Y GESTIÓN PMI</span>
+              <h2>María Rivero-Moreno</h2>
+              <p>Arquitecta especializada en estrategia de espacios comerciales, administración de proyectos (PMI) y desarrollo inmobiliario.</p>
+            </div>
+            <a id="li-maria" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
           </div>
-          <a id="li-maria" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
-        </div>
 
-        <div class="card">
-          <div>
-            <span>INTEGRACIÓN Y PRECONSTRUCCIÓN</span>
-            <h2>Ignacio Reyes Solís</h2>
-            <p>Arquitecto especialista en diseño integrado, implementación BIM, coordinación técnica y control de costos.</p>
+          <div class="card">
+            <div>
+              <span>INTEGRACIÓN Y PRECONSTRUCCIÓN</span>
+              <h2>Ignacio Reyes Solís</h2>
+              <p>Arquitecto especialista en diseño integrado, implementación BIM, coordinación técnica y control de costos.</p>
+            </div>
+            <a id="li-ignacio" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
           </div>
-          <a id="li-ignacio" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:8px 14px;font-size:12px;text-align:center;">Ver perfil en LinkedIn</a>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div id="contacto" class="blk" style="padding-top:10px;">
-    <div class="wrap">
-      <div class="cta">
-        <span class="tag">Contacto Técnico</span>
-        <h2 style="font-size:30px;font-weight:300;margin-bottom:12px;">Evalúa la viabilidad de tu espacio</h2>
-        <p style="color:var(--muted);margin-bottom:24px;">Envíanos la ubicación, superficie aproximada y giro de tu proyecto por WhatsApp o correo para iniciar el diagnóstico técnico.</p>
+    <section id="contacto" class="blk" style="padding-top:10px;">
+      <div class="wrap">
+        <div class="cta">
+          <span class="tag" id="cta-tag">Contacto Técnico</span>
+          <h2 id="cta-title" style="font-size:30px;font-weight:300;margin-bottom:12px;">Evalúa la viabilidad de tu espacio</h2>
+          <p id="cta-desc" style="color:var(--muted);margin-bottom:24px;">Atendemos proyectos comerciales, clínicos y corporativos (desde 80 m²) en CDMX y el Bajío. Envíanos ubicación, superficie y giro por WhatsApp o correo.</p>
 
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-          <a id="wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Contactar por WhatsApp</a>
-          <a href="mailto:info@cruceestudio.mx?subject=Diagn%C3%B3stico%20de%20Viabilidad%20-%20Cruce%20Estudio" class="btn btn-dark">Solicitar por correo</a>
-        </div>
+          <div id="broker-notice" class="broker-alert">
+            <strong>Registro de Alianza B2B:</strong> Registra tu inmueble o prospecto para asegurar tu esquema de <strong>12% de comisión</strong> sobre honorarios netos de proyecto.
+          </div>
 
-        <p style="font-size:14px;margin-top:24px;">
-          <strong>Oficina CDMX:</strong>
-          <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">
-            Av. Paseo de la Reforma 229, Piso 2, CDMX (Ver en Google Maps)
-          </a>
-        </p>
-        <p style="font-size:13px;color:var(--muted);margin-top:6px;">
-          Tel / WhatsApp: <strong>+52 1 55 1232 9185</strong> &bull; Correo: <strong>info@cruceestudio.mx</strong>
-        </p>
+          <!-- Botones diferenciados: Cliente vs. Bróker -->
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <a id="wa-cliente" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp: Solicitar Diagnóstico</a>
+            <a id="wa-broker" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-dark">WhatsApp: Referir como Bróker (12%)</a>
+            <a href="mailto:info@cruceestudio.mx?subject=Diagn%C3%B3stico%20de%20Viabilidad%20-%20Cruce%20Estudio" class="btn btn-out">Solicitar por correo</a>
+          </div>
 
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;">
-          <a id="li-main" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:9px 18px;font-size:13px;">LinkedIn</a>
-          <a id="ig-main" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:9px 18px;font-size:13px;">Instagram</a>
+          <p style="font-size:14px;margin-top:26px;">
+            <strong>Oficina CDMX:</strong>
+            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">
+              Av. Paseo de la Reforma 229, Piso 2, CDMX (Ver en Google Maps)
+            </a>
+          </p>
+          <p style="font-size:13px;color:var(--muted);margin-top:6px;">
+            Tel / WhatsApp: <strong>+52 1 55 1232 9185</strong> &bull; Correo: <strong>info@cruceestudio.mx</strong>
+          </p>
+
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;">
+            <a id="li-main" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:9px 18px;font-size:13px;">LinkedIn</a>
+            <a id="ig-main" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-out" style="padding:9px 18px;font-size:13px;">Instagram</a>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="foot">
+  <footer class="foot">
     <div class="wrap flex">
       <span>&copy; 2026 Cruce Estudio &bull; Av. Paseo de la Reforma 229, Piso 2, CDMX</span>
       <span>info@cruceestudio.mx</span>
     </div>
-  </div>
+  </footer>
 
+  <script src="js/main.js"></script>
   <script>
     const liAngel = 'https://www.linkedin.' + 'com/in/angel-rivero-moreno-51602b3a/';
     document.getElementById('li-angel').href = liAngel;
@@ -160,8 +168,20 @@
     document.getElementById('li-maria').href = 'https://www.linkedin.' + 'com/in/maria-rivero-moreno/';
     document.getElementById('li-ignacio').href = 'https://www.linkedin.' + 'com/in/ignacio-reyes-sol%C3%ADs-322556119/';
     document.getElementById('ig-main').href = 'https://www.instagram.' + 'com/cruceestudio.mx/';
-    document.getElementById('wa-btn').href = 'https://wa.' + 'me/5215512329185?text=' + encodeURIComponent('Hola Cruce Estudio, me interesa solicitar un diagnóstico de viabilidad para un espacio.');
     document.getElementById('maps-link').href = 'https://www.google.' + 'com/maps/search/?api=1&query=' + encodeURIComponent('Av. Paseo de la Reforma 229, Piso 2, Ciudad de México');
+
+    const msgCliente = 'Hola Cruce Estudio, me interesa solicitar un Diagnóstico de Viabilidad (7-10 días).\n\n• Ciudad / Zona: \n• Superficie aprox. (m²): \n• Giro (Clínica/COFEPRIS, Comercio u Oficina): ';
+    const msgBroker = 'Hola Cruce Estudio, soy bróker inmobiliario y quiero registrar un inmueble o prospecto para el esquema de comisión del 12%.\n\n• Mi nombre / Inmobiliaria: \n• Ubicación del inmueble: \n• Superficie (m²) y giro del prospecto: ';
+
+    document.getElementById('wa-cliente').href = 'https://wa.' + 'me/5215512329185?text=' + encodeURIComponent(msgCliente);
+    document.getElementById('wa-broker').href = 'https://wa.' + 'me/5215512329185?text=' + encodeURIComponent(msgBroker);
+
+    if (window.location.search.includes('perfil=broker')) {
+      document.getElementById('cta-tag').textContent = 'Alianzas Inmobiliarias B2B';
+      document.getElementById('cta-title').textContent = 'Registra tu prospecto o inmueble';
+      document.getElementById('broker-notice').style.display = 'block';
+    }
   </script>
 </body>
 </html>
+ 

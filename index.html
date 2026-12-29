@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cruce Estudio | Arquitectura Estratégica en el Bajío</title>
-  <meta name="description" content="Diseño arquitectónico, cumplimiento normativo COFEPRIS y supervisión de obra en el Bajío con equipo base en CDMX. Diagnóstico de viabilidad en 7 a 10 días." />
+  <title>Cruce Estudio | Arquitectura Estratégica en CDMX y el Bajío</title>
+  <meta name="description" content="Diseño arquitectónico, cumplimiento normativo COFEPRIS y supervisión de obra en CDMX y el Bajío. Diagnóstico de viabilidad en 7 a 10 días." />
+  
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -13,6 +15,11 @@
     document,'script','https://facebook.net');
     fbq('init', '452017688998261'); fbq('track', 'PageView');
   </script>
+
+  <!-- Hoja de estilos unificada -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Estilos específicos de portada y cuadrícula arquitectónica -->
   <style>
     :root { --bg:#F6F4EF; --card:#FFF; --dark:#161615; --text:#1C1B1A; --muted:#5C5A55; --line:#DFDCD4; --accent:#A06D3B; --soft:#EFE6DC; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -42,21 +49,21 @@
     .stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; border-top:1px solid #333; padding-top:18px; margin-top:18px; }
     .num { font-size:22px; font-weight:600; color:#E5B887; }
     .lbl { font-size:12px; color:#A8A59E; }
-    .blk { padding:64px 0; }
-    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-    .nav-card { display:block; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:28px; text-decoration:none; color:var(--text); transition:.2s; }
-    .nav-card:hover { border-color:var(--accent); transform:translateY(-3px); }
-    .nav-card span { font-family:monospace; color:var(--accent); font-weight:700; font-size:12px; }
-    .nav-card h2 { font-size:20px; margin:8px 0; }
-    .nav-card p { font-size:14px; color:var(--muted); margin-bottom:14px; }
-    .nav-card strong { font-size:13px; color:var(--accent); }
+    .blk { padding:56px 0; }
+    .grid-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .metric-item { border-left:2px solid var(--accent); padding-left:16px; }
+    .metric-kicker { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+    .metric-title { font-size:17px; font-weight:600; color:var(--text); margin:4px 0 6px; }
+    .metric-desc { font-size:13px; color:var(--muted); line-height:1.5; }
     .foot { border-top:1px solid var(--line); padding:30px 0; font-size:13px; color:var(--muted); }
     .flex { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    @media(max-width:820px){ .hero-grid,.grid3{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
+    @media(max-width:900px){ .grid-metrics{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:820px){ .hero-grid{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
+    @media(max-width:520px){ .grid-metrics{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <div class="top">
+  <header class="top">
     <div class="wrap nav">
       <a href="index.html" class="logo">
         <svg viewBox="0 0 100 100" width="36" height="36" fill="none" style="flex-shrink:0;">
@@ -70,14 +77,14 @@
         </svg>
         Cruce Estudio
       </a>
-      <div class="links">
+      <nav class="links">
         <a href="index.html" class="active">Inicio</a>
         <a href="especialidades.html">Especialidades</a>
         <a href="modelo.html">Modelo y Brókeres</a>
         <a href="equipo.html">Equipo y Contacto</a>
-      </div>
+      </nav>
       <a href="equipo.html#contacto" class="btn btn-dark nav-cta" style="padding:9px 16px;font-size:13px;">Solicitar diagnóstico</a>
-      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">&#9776;</button>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
     </div>
     <div id="mob" class="mob-menu">
       <a href="index.html" style="font-weight:700;">Inicio</a>
@@ -86,67 +93,75 @@
       <a href="equipo.html">Equipo y Contacto</a>
       <a href="equipo.html#contacto" class="btn btn-dark" style="text-align:center;">Solicitar diagnóstico</a>
     </div>
-  </div>
+  </header>
 
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="tag">Dirección CDMX &bull; Ejecución en el Bajío</span>
-        <h1>Arquitectura estratégica para espacios que <strong>operan sin fricción.</strong></h1>
-        <p class="sub">Validamos normativamente, diseñamos y supervisamos la adecuación de clínicas, franquicias y oficinas en Querétaro y el Bajío mediante licitación transparente con contratistas locales auditados.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <a href="equipo.html#contacto" class="btn btn-dark">Agendar Diagnóstico (7–10 días)</a>
-          <a href="especialidades.html" class="btn btn-out">Explorar especialidades</a>
+  <main>
+    <!-- PORTADA (HERO) -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="tag">Operación en CDMX y el Bajío &bull; Modelo Asset-Light</span>
+          <h1>Arquitectura estratégica para espacios que <strong>operan sin fricción.</strong></h1>
+          <p class="sub">Validamos normativamente, diseñamos y supervisamos la adecuación de clínicas, franquicias y oficinas en <strong>CDMX, Querétaro y el Bajío</strong> mediante licitación a libro abierto con contratistas locales auditados.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="equipo.html#contacto" class="btn btn-dark">Agendar Diagnóstico (7–10 días)</a>
+            <a href="especialidades.html" class="btn btn-out">Explorar especialidades</a>
+          </div>
+        </div>
+        <div class="panel">
+          <svg viewBox="0 0 100 100" width="130" height="130" fill="none" style="display:block;margin:8px auto 18px;">
+            <rect x="4" y="4" width="92" height="92" fill="#F6F4EF" stroke="#383632" stroke-width="3"/>
+            <line x1="50" y1="14" x2="50" y2="86" stroke="#161615" stroke-width="5"/>
+            <line x1="14" y1="50" x2="86" y2="50" stroke="#161615" stroke-width="5"/>
+            <circle cx="31" cy="31" r="12" fill="#D93018"/>
+            <circle cx="69" cy="31" r="10" fill="#F4B400"/>
+            <rect x="20" y="59" width="21" height="21" fill="#185ABC"/>
+            <circle cx="69" cy="69" r="7.5" fill="#161615"/>
+          </svg>
+          <div class="stats">
+            <div><div class="num">7–10 días</div><div class="lbl">Diagnóstico previo a renta</div></div>
+            <div><div class="num">100%</div><div class="lbl">Acreditable a proyecto</div></div>
+          </div>
         </div>
       </div>
-      <div class="panel">
-        <svg viewBox="0 0 100 100" width="130" height="130" fill="none" style="display:block;margin:8px auto 18px;">
-          <rect x="4" y="4" width="92" height="92" fill="#F6F4EF" stroke="#383632" stroke-width="3"/>
-          <line x1="50" y1="14" x2="50" y2="86" stroke="#161615" stroke-width="5"/>
-          <line x1="14" y1="50" x2="86" y2="50" stroke="#161615" stroke-width="5"/>
-          <circle cx="31" cy="31" r="12" fill="#D93018"/>
-          <circle cx="69" cy="31" r="10" fill="#F4B400"/>
-          <rect x="20" y="59" width="21" height="21" fill="#185ABC"/>
-          <circle cx="69" cy="69" r="7.5" fill="#161615"/>
-        </svg>
-        <div class="stats">
-          <div><div class="num">7–10 días</div><div class="lbl">Diagnóstico previo a renta</div></div>
-          <div><div class="num">100%</div><div class="lbl">Acreditable a proyecto</div></div>
+    </section>
+
+    <!-- BARRA DE CREDENCIALES Y MÉTRICAS (Reemplaza las 3 tarjetas redundantes) -->
+    <section class="blk">
+      <div class="wrap">
+        <div class="grid-metrics">
+          <div class="metric-item">
+            <div class="metric-kicker">Dirección de Obra</div>
+            <div class="metric-title">Estándar PMI &amp; BIM</div>
+            <p class="metric-desc">Control estricto de ruta crítica, presupuestos y planos de taller para manufactura local.</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-kicker">Certeza Regulatoria</div>
+            <div class="metric-title">Normativa COFEPRIS</div>
+            <p class="metric-desc">Auditoría previa de flujos médicos, instalaciones y licencias antes de firmar arrendamiento.</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-kicker">Modelo Financiero</div>
+            <div class="metric-title">100% Libro Abierto</div>
+            <p class="metric-desc">Licitación directa con contratistas locales auditados, sin indirectos ni sobreprecios ocultos.</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-kicker">Cobertura Activa</div>
+            <div class="metric-title">CDMX y El Bajío</div>
+            <p class="metric-desc">Sede corporativa en Reforma 229 con ejecución supervisada en Querétaro, León y SLP.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="blk">
-    <div class="wrap">
-      <div class="grid3">
-        <a href="especialidades.html" class="nav-card">
-          <span>01 / VERTICALES</span>
-          <h2>Especialidades</h2>
-          <p>Salud y Clínicas (COFEPRIS), Comercio y Franquicias, y Oficinas o Showrooms en el Bajío.</p>
-          <strong>Ver verticales &rarr;</strong>
-        </a>
-        <a href="modelo.html" class="nav-card">
-          <span>02 / OPERACIÓN Y B2B</span>
-          <h2>Modelo y Brókeres</h2>
-          <p>Auditoría previa al arrendamiento, licitación a libro abierto y esquema de comisión para brókeres.</p>
-          <strong>Conocer metodología &rarr;</strong>
-        </a>
-        <a href="equipo.html" class="nav-card">
-          <span>03 / LIDERAZGO Y SEDE</span>
-          <h2>Equipo y Contacto</h2>
-          <p>Conoce a los socios directivos, nuestra oficina en Reforma 229 CDMX y agenda tu diagnóstico.</p>
-          <strong>Ir a contacto &rarr;</strong>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="foot">
+  <footer class="foot">
     <div class="wrap flex">
       <span>&copy; 2026 Cruce Estudio &bull; Av. Paseo de la Reforma 229, Piso 2, CDMX</span>
       <span>info@cruceestudio.mx</span>
     </div>
-  </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

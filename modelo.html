@@ -4,14 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modelo Operativo y Brókeres | Cruce Estudio</title>
+  
+  <!-- Meta Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.' + 'net/en_US/fbevents.js');
+    document,'script','https://facebook.net');
     fbq('init', '452017688998261'); fbq('track', 'PageView');
   </script>
+
+  <!-- Hoja de estilos unificada -->
+  <link rel="stylesheet" href="css/styles.css" />
+
   <style>
     :root { --bg:#F6F4EF; --card:#FFF; --dark:#161615; --text:#1C1B1A; --muted:#5C5A55; --line:#DFDCD4; --accent:#A06D3B; --soft:#EFE6DC; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -45,28 +51,20 @@
   </style>
 </head>
 <body>
-  <div class="top">
+  <header class="top">
     <div class="wrap nav">
       <a href="index.html" class="logo">
-        <svg viewBox="0 0 100 100" width="36" height="36" fill="none" style="flex-shrink:0;">
-          <rect x="4" y="4" width="92" height="92" fill="#F6F4EF" stroke="#161615" stroke-width="4"/>
-          <line x1="50" y1="14" x2="50" y2="86" stroke="#161615" stroke-width="5"/>
-          <line x1="14" y1="50" x2="86" y2="50" stroke="#161615" stroke-width="5"/>
-          <circle cx="31" cy="31" r="12" fill="#D93018"/>
-          <circle cx="69" cy="31" r="10" fill="#F4B400"/>
-          <rect x="20" y="59" width="21" height="21" fill="#185ABC"/>
-          <circle cx="69" cy="69" r="7.5" fill="#161615"/>
-        </svg>
+        <img src="assets/branding/logo-cruce.png" alt="Logo Cruce Estudio" width="38" height="38" style="border-radius:50%; object-fit:cover; flex-shrink:0;" />
         Cruce Estudio
       </a>
-      <div class="links">
+      <nav class="links">
         <a href="index.html">Inicio</a>
         <a href="especialidades.html">Especialidades</a>
         <a href="modelo.html" class="active">Modelo y Brókeres</a>
         <a href="equipo.html">Equipo y Contacto</a>
-      </div>
+      </nav>
       <a href="equipo.html#contacto" class="btn btn-dark nav-cta" style="padding:9px 16px;font-size:13px;">Solicitar diagnóstico</a>
-      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">&#9776;</button>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
     </div>
     <div id="mob" class="mob-menu">
       <a href="index.html">Inicio</a>
@@ -75,48 +73,52 @@
       <a href="equipo.html">Equipo y Contacto</a>
       <a href="equipo.html#contacto" class="btn btn-dark" style="text-align:center;">Solicitar diagnóstico</a>
     </div>
-  </div>
+  </header>
 
-  <div class="blk dark">
-    <div class="wrap split">
-      <div>
-        <span class="tag">Modelo Asset-Light</span>
-        <h1>Dirección ejecutiva sin estructura pesada</h1>
-        <ul class="list">
-          <li><strong>1. Auditoría previa al contrato:</strong> Validamos factibilidad eléctrica, hidrosanitaria y normativa COFEPRIS antes de firmar arrendamiento.</li>
-          <li><strong>2. Licitación a libro abierto:</strong> Concursamos tu obra entre contratistas locales auditados para asegurar precios reales de mercado.</li>
-          <li><strong>3. Supervisión técnica en sitio:</strong> Control semanal enfocado en calidad de ejecución, presupuesto y fecha de apertura.</li>
-        </ul>
+  <main>
+    <section class="blk dark">
+      <div class="wrap split">
+        <div>
+          <span class="tag">Modelo Asset-Light</span>
+          <h1>Dirección ejecutiva sin estructura pesada</h1>
+          <ul class="list">
+            <li><strong>1. Auditoría previa al contrato:</strong> Validamos factibilidad eléctrica, hidrosanitaria y normativa COFEPRIS antes de firmar arrendamiento en CDMX o el Bajío.</li>
+            <li><strong>2. Licitación a libro abierto:</strong> Concursamos tu obra entre contratistas locales auditados para asegurar precios reales de mercado.</li>
+            <li><strong>3. Supervisión técnica en sitio:</strong> Control semanal enfocado en calidad de ejecución, presupuesto y fecha de apertura.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <span class="tag">Primer Paso</span>
+          <h2 style="font-size:25px;font-weight:400;margin-bottom:14px;">Diagnóstico de Viabilidad (7–10 días)</h2>
+          <p style="font-size:14.5px;color:#B4B0A8;">Evaluamos el inmueble candidato en obra gris o por reconvertir antes de que comprometas capital: requisitos normativos, adecuaciones necesarias, ruta crítica y presupuesto paramétrico.</p>
+          <div class="note">El costo del diagnóstico es 100% acreditable al contratar el proyecto ejecutivo.</div>
+        </div>
       </div>
-      <div class="box">
-        <span class="tag">Primer Paso</span>
-        <h2 style="font-size:25px;font-weight:400;margin-bottom:14px;">Diagnóstico de Viabilidad (7–10 días)</h2>
-        <p style="font-size:14.5px;color:#B4B0A8;">Evaluamos el inmueble candidato en obra gris o por reconvertir antes de que comprometas capital: requisitos normativos, adecuaciones necesarias, ruta crítica y presupuesto paramétrico.</p>
-        <div class="note">El costo del diagnóstico es 100% acreditable al contratar el proyecto ejecutivo.</div>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="banner">
-    <div class="wrap split">
-      <div>
-        <span class="tag" style="background:#FFF;">Alianzas Inmobiliarias B2B</span>
-        <h2 style="font-size:28px;font-weight:400;margin-bottom:12px;">¿Eres bróker o asesor inmobiliario comercial?</h2>
-        <p style="font-size:15px;color:var(--muted);">Ayudamos a tus prospectos a validar técnicamente el inmueble y a sustentar periodos de gracia realistas frente al propietario para acelerar el cierre de contrato.</p>
+    <section class="banner">
+      <div class="wrap split">
+        <div>
+          <span class="tag" style="background:#FFF;">Alianzas Inmobiliarias B2B</span>
+          <h2 style="font-size:28px;font-weight:400;margin-bottom:12px;">¿Eres bróker o asesor inmobiliario comercial?</h2>
+          <p style="font-size:15px;color:var(--muted);">Ayudamos a tus prospectos a validar técnicamente el inmueble y a sustentar periodos de gracia realistas frente al propietario para acelerar el cierre de contrato.</p>
+        </div>
+        <div style="background:#FFF;padding:30px;border-radius:6px;border:1px solid var(--line);">
+          <h3 style="font-size:18px;margin-bottom:10px;">Esquema de colaboración</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">Certeza técnica para el inquilino, menor fricción en negociación de obra gris y comisión del 12% sobre honorarios netos de proyecto referenciado.</p>
+          <a href="equipo.html?perfil=broker#contacto" class="btn btn-dark">Referir un inmueble o prospecto</a>
+        </div>
       </div>
-      <div style="background:#FFF;padding:30px;border-radius:6px;border:1px solid var(--line);">
-        <h3 style="font-size:18px;margin-bottom:10px;">Esquema de colaboración</h3>
-        <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">Certeza técnica para el inquilino, menor fricción en negociación de obra gris y comisión del 12% sobre honorarios netos de proyecto referenciado.</p>
-        <a href="equipo.html#contacto" class="btn btn-dark">Referir un inmueble o prospecto</a>
-      </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="foot">
+  <footer class="foot">
     <div class="wrap flex">
       <span>&copy; 2026 Cruce Estudio &bull; Av. Paseo de la Reforma 229, Piso 2, CDMX</span>
       <span>info@cruceestudio.mx</span>
     </div>
-  </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
