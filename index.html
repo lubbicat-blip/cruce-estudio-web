@@ -1,151 +1,335 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cruce Estudio | Arquitectura Estratégica en CDMX y el Bajío</title>
-  <meta name="description" content="Diseño arquitectónico, cumplimiento normativo COFEPRIS y supervisión de obra en CDMX y el Bajío. Diagnóstico de viabilidad en 7 a 10 días." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruce Estudio | Arquitectura Técnica y Reconversión Inmobiliaria</title>
+  <meta name="description" content="Diagnóstico técnico de viabilidad en 7 a 10 días y supervisión de obra con libro abierto para clínicas (COFEPRIS), comercio y oficinas en CDMX y Bajío.">
   
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
   <!-- Meta Pixel Code -->
   <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://facebook.net');
-    fbq('init', '452017688998261'); fbq('track', 'PageView');
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://facebook.net');
+    fbq('init', '452017688998261');
+    fbq('track', 'PageView');
   </script>
-
-  <!-- Hoja de estilos unificada -->
-  <link rel="stylesheet" href="css/styles.css" />
-
-  <!-- Estilos específicos de portada y cuadrícula arquitectónica -->
-  <style>
-    :root { --bg:#F6F4EF; --card:#FFF; --dark:#161615; --text:#1C1B1A; --muted:#5C5A55; --line:#DFDCD4; --accent:#A06D3B; --soft:#EFE6DC; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
-    .top { position:sticky; top:0; z-index:50; background:rgba(246,244,239,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-    .nav { height:72px; display:flex; align-items:center; justify-content:space-between; }
-    .logo { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:14px; text-decoration:none; color:var(--text); }
-    .links { display:flex; gap:22px; align-items:center; }
-    .links a { text-decoration:none; color:var(--muted); font-size:14px; font-weight:500; }
-    .links a.active { color:var(--text); font-weight:700; }
-    .burger { display:none; background:none; border:1px solid var(--line); border-radius:4px; padding:6px 10px; font-size:20px; cursor:pointer; color:var(--text); }
-    .mob-menu { display:none; flex-direction:column; gap:14px; padding:18px 24px 24px; background:var(--bg); border-bottom:1px solid var(--line); }
-    .mob-menu.open { display:flex; }
-    .mob-menu a { text-decoration:none; color:var(--text); font-size:15px; font-weight:500; }
-    .btn { display:inline-block; padding:12px 22px; border-radius:4px; font-size:14px; font-weight:600; text-decoration:none; border:1px solid transparent; transition:.2s; }
-    .btn-dark { background:var(--dark); color:#FFF; }
-    .btn-dark:hover { background:var(--accent); }
-    .btn-out { border-color:var(--text); color:var(--text); }
-    .hero { padding:76px 0; border-bottom:1px solid var(--line); background-image:linear-gradient(to right,rgba(223,220,212,.5) 1px,transparent 1px),linear-gradient(to bottom,rgba(223,220,212,.5) 1px,transparent 1px); background-size:44px 44px; }
-    .hero-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center; }
-    .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); background:var(--soft); padding:5px 11px; border-radius:3px; margin-bottom:16px; }
-    h1 { font-size:clamp(32px,4.5vw,50px); font-weight:300; line-height:1.12; margin-bottom:18px; }
-    h1 strong { font-weight:600; }
-    .sub { color:var(--muted); font-size:16px; margin-bottom:28px; }
-    .panel { background:var(--dark); color:#F6F4EF; padding:32px; border-radius:6px; box-shadow:0 20px 40px rgba(0,0,0,.12); }
-    .stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; border-top:1px solid #333; padding-top:18px; margin-top:18px; }
-    .num { font-size:22px; font-weight:600; color:#E5B887; }
-    .lbl { font-size:12px; color:#A8A59E; }
-    .blk { padding:56px 0; }
-    .grid-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
-    .metric-item { border-left:2px solid var(--accent); padding-left:16px; }
-    .metric-kicker { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
-    .metric-title { font-size:17px; font-weight:600; color:var(--text); margin:4px 0 6px; }
-    .metric-desc { font-size:13px; color:var(--muted); line-height:1.5; }
-    .foot { border-top:1px solid var(--line); padding:30px 0; font-size:13px; color:var(--muted); }
-    .flex { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    @media(max-width:900px){ .grid-metrics{ grid-template-columns:repeat(2,1fr); } }
-    @media(max-width:820px){ .hero-grid{ grid-template-columns:1fr; } .links,.nav-cta{ display:none; } .burger{ display:block; } }
-    @media(max-width:520px){ .grid-metrics{ grid-template-columns:1fr; } }
-  </style>
+  <noscript><img height="1" width="1" style="display:none" src="https://facebook.com"/></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
-  <header class="top">
-    <div class="wrap nav">
-      <a href="index.html" class="logo">
-        <        <img src="assets/branding/logo-cruce.jpg" alt="Logo Cruce Estudio" width="38" height="38" style="border-radius:50%; object-fit:cover; flex-shrink:0;" />
-        Cruce Estudio
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">
+        <img src="assets/branding/logo-cruce.jpg" alt="Cruce Estudio" height="36">
+        <span>CRUCE ESTUDIO</span>
       </a>
-      <nav class="links">
-        <a href="index.html" class="active">Inicio</a>
-        <a href="especialidades.html">Especialidades</a>
-        <a href="modelo.html">Modelo y Brókeres</a>
-        <a href="equipo.html">Equipo y Contacto</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#modelo">Modelo y Brókeres</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto" class="btn-nav">Diagnóstico Técnico</a>
       </nav>
-      <a href="equipo.html#contacto" class="btn btn-dark nav-cta" style="padding:9px 16px;font-size:13px;">Solicitar diagnóstico</a>
-      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
-    </div>
-    <div id="mob" class="mob-menu">
-      <a href="index.html" style="font-weight:700;">Inicio</a>
-      <a href="especialidades.html">Especialidades</a>
-      <a href="modelo.html">Modelo y Brókeres</a>
-      <a href="equipo.html">Equipo y Contacto</a>
-      <a href="equipo.html#contacto" class="btn btn-dark" style="text-align:center;">Solicitar diagnóstico</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
     </div>
   </header>
-
   <main>
-    <!-- PORTADA (HERO) -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="tag">Operación en CDMX y el Bajío &bull; Modelo Asset-Light</span>
-          <h1>Arquitectura estratégica para espacios que <strong>operan sin fricción.</strong></h1>
-          <p class="sub">Validamos normativamente, diseñamos y supervisamos la adecuación de clínicas, franquicias y oficinas en <strong>CDMX, Querétaro y el Bajío</strong> mediante licitación a libro abierto con contratistas locales auditados.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="equipo.html#contacto" class="btn btn-dark">Agendar Diagnóstico (7–10 días)</a>
-            <a href="especialidades.html" class="btn btn-out">Explorar especialidades</a>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">CDMX · Querétaro · León · San Luis Potosí</span>
+          <h1>Reconversión técnica de espacios comerciales y clínicos sin sobrecostos ocultos.</h1>
+          <p class="hero-lead">
+            Evaluamos la viabilidad normativa (COFEPRIS) e instalaciones de locales en obra gris en 7 a 10 días antes de que firmes contrato de arrendamiento.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn-primary">Solicitar Diagnóstico (7–10 días)</a>
+            <a href="#especialidades" class="btn-secondary">Ver Planos y Obras</a>
           </div>
         </div>
-        <div class="panel">
-        <img src="assets/branding/logo-cruce.jpg" alt="Emblema Cruce Estudio" width="130" height="130" style="display:block; margin:8px auto 18px; border-radius:50%; object-fit:cover;" />
-          <div class="stats">
-            <div><div class="num">7–10 días</div><div class="lbl">Diagnóstico previo a renta</div></div>
-            <div><div class="num">100%</div><div class="lbl">Acreditable a proyecto</div></div>
+        <div class="hero-visual">
+          <img src="assets/proyectos/proyecto-1.png" alt="Reconversión de espacio comercial Cruce Estudio" loading="eager">
+        </div>
+      </div>
+
+      <div class="authority-bar">
+        <div class="container authority-grid">
+          <div class="auth-item">
+            <strong>7 a 10 días</strong>
+            <span>Diagnóstico técnico y normativo acreditable al proyecto</span>
+          </div>
+          <div class="auth-item">
+            <strong>100% Libro Abierto</strong>
+            <span>Contratación directa con proveedores auditados, sin sobreprecios</span>
+          </div>
+          <div class="auth-item">
+            <strong>Ingeniería BIM</strong>
+            <span>Planos ejecutivos de detalle listos para manufactura local</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="especialidades" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Especialidades y Alcance</span>
+          <h2>Ingeniería aplicada a la reconversión de espacios</h2>
+          <p>Transformamos oficinas vacías y locales en obra gris en activos operativos cumpliendo normativas estrictas y tiempos de apertura.</p>
+        </div>
+
+        <!-- 3 Verticales de Negocio -->
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-tag">01 · Normativa Sanitaria</span>
+            <h3>Salud y Clínicas (COFEPRIS)</h3>
+            <p>Adecuación de consultorios, clínicas ambulatorias y laboratorios. Resolvemos flujos limpios/sucios, instalaciones hidrosanitarias especiales, gases medicinales y blindajes.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">02 · Expansión Rápida</span>
+            <h3>Comercio y Franquicias</h3>
+            <p>Estandarización técnica para roll-out de sucursales. Revisamos capacidad eléctrica, extracción, aire acondicionado y protecciones contra incendio antes de firmar renta.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">03 · Reconversión Corporativa</span>
+            <h3>Oficinas y Showrooms</h3>
+            <p>Adaptación acústica, iluminación técnica y voz y datos en plantas libres o edificios existentes, optimizando los metros cuadrados rentables.</p>
+          </article>
+        </div>
+
+        <!-- Bloque de Planos Técnicos -->
+        <div class="blueprints-showcase">
+          <div class="section-header-sm">
+            <h3>Precisión Ejecutiva: Del diagnóstico al plano de taller</h3>
+            <p>Documentamos cada instalación en AutoCAD y BIM para cotizar con exactitud y evitar improvisaciones en obra.</p>
+          </div>
+          <div class="blueprints-grid">
+            <figure class="blueprint-item">
+              <img src="assets/planos/plano-clinica.png" alt="Plano arquitectónico y normativo para clínica COFEPRIS" loading="lazy">
+              <figcaption><strong>Zonificación Clínica y Flujos:</strong> Cumplimiento de normativa sanitaria y accesibilidad.</figcaption>
+            </figure>
+            <figure class="blueprint-item">
+              <img src="assets/planos/plano-autocad.png" alt="Plano ejecutivo de ingenierías AutoCAD" loading="lazy">
+              <figcaption><strong>Ingenierías y Detalle Ejecutivo:</strong> Trazos eléctricos, HVAC y manufactura local.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Galería de Proyectos -->
+        <div class="projects-showcase">
+          <div class="section-header-sm">
+            <h3>Obras Supervisadas y Reconversión</h3>
+            <p>Ejemplos de ejecución en CDMX y el Bajío bajo esquema de supervisión técnica y libro abierto.</p>
+          </div>
+          <div class="projects-grid">
+            <figure class="project-card">
+              <img src="assets/proyectos/proyecto-1.png" alt="Proyecto 1 Cruce Estudio" loading="lazy">
+              <figcaption>Reconversión Comercial · CDMX</figcaption>
+            </figure>
+            <figure class="project-card">
+              <img src="assets/proyectos/proyecto-2.png" alt="Proyecto 2 Cruce Estudio" loading="lazy">
+              <figcaption>Adecuación Clínica · Bajío</figcaption>
+            </figure>
+            <figure class="project-card">
+              <img src="assets/proyectos/proyecto-3.png" alt="Proyecto 3 Cruce Estudio" loading="lazy">
+              <figcaption>Showroom y Oficinas · CDMX</figcaption>
+            </figure>
+            <figure class="project-card">
+              <img src="assets/proyectos/proyecto-4.png" alt="Proyecto 4 Cruce Estudio" loading="lazy">
+              <figcaption>Local en Obra Gris · Querétaro</figcaption>
+            </figure>
+            <figure class="project-card">
+              <img src="assets/proyectos/proyecto-5.png" alt="Proyecto 5 Cruce Estudio" loading="lazy">
+              <figcaption>Instalaciones Especiales · León</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Sección Modelo y Brókeres -->
+    <section id="modelo" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Modelo Operativo</span>
+          <h2>Supervisión de obra a libro abierto, sin sobrecostos de contratista</h2>
+          <p>Diseñamos el proyecto ejecutivo y dirigimos la obra en sitio trabajando directamente con contratistas locales auditados.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Paso 01</span>
+            <h3>Diagnóstico Técnico (7–10 días)</h3>
+            <p>Levantamiento físico, revisión de factibilidad eléctrica/hidrosanitaria y pre-evaluación normativa (COFEPRIS o protección civil) antes de firmar renta. <strong>100% acreditable al proyecto ejecutivo.</strong></p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Paso 02</span>
+            <h3>Proyecto Ejecutivo y Catálogo</h3>
+            <p>Planos de ingeniería a detalle y catálogo de conceptos cerrado para licitar con proveedores locales sin sorpresas presupuestales.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Paso 03</span>
+            <h3>Supervisión en Sitio (Libro Abierto)</h3>
+            <p>Tú pagas directo a los proveedores auditados; nosotros dirigimos la calidad, el cronograma y las pruebas de entrega.</p>
+          </div>
+        </div>
+
+        <div class="broker-banner">
+          <div class="broker-text">
+            <span class="badge-dark">Alianza para Brókeres Inmobiliarios</span>
+            <h3>Acelera el cierre de tus locales comerciales y oficinas</h3>
+            <p>Ayudamos a tu cliente arrendatario a validar en menos de 10 días si el inmueble soporta su operación, destrabando objeciones técnicas antes de la firma.</p>
+          </div>
+          <a href="#contacto" class="btn-primary">Evaluar Inmueble con un Cliente</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Equipo -->
+    <section id="equipo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Estructura Ágil</span>
+          <h2>Un equipo técnico dedicado de principio a fin</h2>
+          <p>Operamos desde CDMX con despliegue ágil en el corredor del Bajío (Querétaro, León y San Luis Potosí).</p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <h3>Dirección de Arquitectura y Normativa</h3>
+            <p>Especialistas en zonificación clínica (COFEPRIS), accesibilidad y optimización de metros cuadrados rentables.</p>
+          </div>
+          <div class="team-card">
+            <h3>Coordinación de Ingenierías (MEP)</h3>
+            <p>Cálculo y validación de cargas eléctricas, HVAC, gases medicinales, voz/datos y sistemas contra incendio.</p>
+          </div>
+          <div class="team-card">
+            <h3>Residencia y Control Presupuestal</h3>
+            <p>Auditoría de estimaciones, control de bitácora en obra y verificación de calidad en manufactura local.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BARRA DE CREDENCIALES Y MÉTRICAS (Reemplaza las 3 tarjetas redundantes) -->
-    <section class="blk">
-      <div class="wrap">
-        <div class="grid-metrics">
-          <div class="metric-item">
-            <div class="metric-kicker">Dirección de Obra</div>
-            <div class="metric-title">Estándar PMI &amp; BIM</div>
-            <p class="metric-desc">Control estricto de ruta crítica, presupuestos y planos de taller para manufactura local.</p>
-          </div>
-          <div class="metric-item">
-            <div class="metric-kicker">Certeza Regulatoria</div>
-            <div class="metric-title">Normativa COFEPRIS</div>
-            <p class="metric-desc">Auditoría previa de flujos médicos, instalaciones y licencias antes de firmar arrendamiento.</p>
-          </div>
-          <div class="metric-item">
-            <div class="metric-kicker">Modelo Financiero</div>
-            <div class="metric-title">100% Libro Abierto</div>
-            <p class="metric-desc">Licitación directa con contratistas locales auditados, sin indirectos ni sobreprecios ocultos.</p>
-          </div>
-          <div class="metric-item">
-            <div class="metric-kicker">Cobertura Activa</div>
-            <div class="metric-title">CDMX y El Bajío</div>
-            <p class="metric-desc">Sede corporativa en Reforma 229 con ejecución supervisada en Querétaro, León y SLP.</p>
-          </div>
+    <!-- Sección Contacto y Formulario de Calificación -->
+    <section id="contacto" class="section section-dark">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow-light">Inicia tu Evaluación</span>
+          <h2>Solicita tu Diagnóstico de Viabilidad</h2>
+          <p>Cuéntanos sobre el inmueble o proyecto que estás evaluando. Te respondemos en menos de 24 horas hábiles con los siguientes pasos.</p>
+          
+          <ul class="contact-details">
+            <li><strong>Correo directo:</strong> <a href="mailto:info@cruceestudio.mx">info@cruceestudio.mx</a></li>
+            <li><strong>Cobertura:</strong> CDMX, Querétaro, León y San Luis Potosí</li>
+            <li><strong>Tiempo de diagnóstico:</strong> 7 a 10 días hábiles</li>
+          </ul>
         </div>
+
+        <form id="diagnosticForm" class="contact-form">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Arq. Carlos Méndez">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo corporativo *</label>
+              <input type="email" id="email" name="email" required placeholder="nombre@empresa.com">
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+52 55 0000 0000">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="perfil">Tu perfil *</label>
+              <select id="perfil" name="perfil" required>
+                <option value="">Selecciona una opción</option>
+                <option value="dueño-marca">Dueño / Operador de Clínica o Marca</option>
+                <option value="expansion">Director de Expansión / Franquicias</option>
+                <option value="broker">Bróker Inmobiliario</option>
+                <option value="propietario">Propietario de Inmueble</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tipo-proyecto">Tipo de espacio *</label>
+              <select id="tipo-proyecto" name="tipo-proyecto" required>
+                <option value="">Selecciona una opción</option>
+                <option value="clinica">Salud / Clínica (COFEPRIS)</option>
+                <option value="comercio">Comercio / Franquicia</option>
+                <option value="oficina">Oficina / Showroom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ciudad">Ciudad del inmueble *</label>
+              <select id="ciudad" name="ciudad" required>
+                <option value="CDMX">CDMX / Área Metropolitana</option>
+                <option value="Queretaro">Querétaro</option>
+                <option value="Leon">León, Guanajuato</option>
+                <option value="SLP">San Luis Potosí</option>
+                <option value="Otro">Otra ciudad del Bajío</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="estatus-inmueble">Estatus del local *</label>
+              <select id="estatus-inmueble" name="estatus-inmueble" required>
+                <option value="por-firmar">En negociación (antes de firmar renta)</option>
+                <option value="rentado">Ya rentado / propio (listo para obra)</option>
+                <option value="busqueda">En búsqueda de ubicación</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="detalles">Metros cuadrados aproximados y requerimientos clave</label>
+            <textarea id="detalles" name="detalles" rows="3" placeholder="Ej. 180 m² en obra gris para clínica dental, requiere validación eléctrica y sanitaria..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Enviar Solicitud de Diagnóstico</button>
+          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap flex">
-      <span>&copy; 2026 Cruce Estudio &bull; Av. Paseo de la Reforma 229, Piso 2, CDMX</span>
-      <span>info@cruceestudio.mx</span>
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <strong>CRUCE ESTUDIO</strong>
+        <span>Arquitectura Técnica, Normativa y Supervisión de Obra</span>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#modelo">Modelo</a>
+        <a href="#equipo">Equipo</a>
+        <a href="mailto:info@cruceestudio.mx">info@cruceestudio.mx</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Cruce Estudio. Todos los derechos reservados. CDMX · Bajío.</p>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
 </body>
 </html>
+
