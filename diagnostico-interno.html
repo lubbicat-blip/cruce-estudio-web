@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruce Estudio | Sistema Interno de Auditoría Técnica y COFEPRIS</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --text: #141414;
+      --muted: #595959;
+      --border: #e0e0e0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 2rem 1rem; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: #141414; color: #fff; padding: 1.25rem 2rem; margin-bottom: 2rem; }
+    .topbar h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; letter-spacing: 0.06em; }
+    .topbar span { font-size: 0.8rem; color: #a3a3a3; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); padding: 2rem; }
+    .panel h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .section-tag { display: block; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 1.5rem 0 0.75rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--muted); }
+    input, select, textarea { width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; background: #fff; }
+    .check-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .check-item { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.9rem; padding: 0.6rem; border: 1px solid var(--border); cursor: pointer; }
+    .check-item input { width: auto; margin-top: 0.2rem; }
+    .btn { width: 100%; padding: 0.95rem; background: #141414; color: #fff; border: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; cursor: pointer; margin-top: 1.5rem; }
+    .btn:hover { background: #333; }
+    .btn-outline { background: #fff; color: #141414; border: 1px solid #141414; margin-top: 0.75rem; }
+
+    /* Estilos del Dictamen Generado */
+    .report-sticky { position: sticky; top: 1.5rem; }
+    .status-badge { display: inline-block; padding: 0.45rem 0.9rem; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+    .status-ok { background: var(--ok-bg); color: var(--ok); }
+    .status-warn { background: var(--warn-bg); color: var(--warn); }
+    .status-danger { background: var(--danger-bg); color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kpi strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; }
+    .kpi span { font-size: 0.78rem; color: var(--muted); }
+    .alerts-box { font-size: 0.88rem; color: var(--text); }
+    .alerts-box ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+    .alerts-box li { margin-bottom: 0.45rem; }
+    /* Membrete oficial del dictamen */
+    .report-letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #141414;
+    }
+    .letterhead-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .letterhead-brand strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+    .letterhead-brand span,
+    .letterhead-meta span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .letterhead-meta {
+      text-align: right;
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff; padding: 0; }
+      .topbar, .form-col, .no-print { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      .panel { border: none; padding: 0; }
+    }
+
+    @media (max-width: 860px) { .grid, .row { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .form-col, .no-print { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      .panel { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>CRUCE ESTUDIO · HERRAMIENTA INTERNA DE AUDITORÍA</h1>
+        <span>Módulo de Factibilidad Técnica, Instalaciones (MEP) y Normativa Sanitaria (COFEPRIS)</span>
+      </div>
+      <span>Uso Interno · Socios Directores</span>
+    </header>
+
+    <div class="grid">
+      <!-- Columna Izquierda: Levantamiento en Campo -->
+      <div class="panel form-col">
+        <h2>1. Levantamiento Técnico del Inmueble</h2>
+        
+        <span class="section-tag">Datos Generales y Operación</span>
+        <div class="row">
+          <div>
+            <label>Cliente / Proyecto</label>
+            <input type="text" id="cliente" placeholder="Ej. Clínica Dental Polanco">
+          </div>
+          <div>
+            <label>Arquitecto Responsable</label>
+            <select id="arquitecto">
+              <option value="Arq. Angel Rivero Moreno">Arq. Angel Rivero Moreno</option>
+              <option value="Arq. María Rivero-Moreno">Arq. María Rivero-Moreno</option>
+              <option value="Arq. Ignacio Reyes Solís">Arq. Ignacio Reyes Solís</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Giro / Nivel Normativo</label>
+            <select id="giro">
+              <option value="consultorio">Consultorio Médico / Dental (Aviso COFEPRIS)</option>
+              <option value="clinica-ambulatoria">Clínica Ambulatoria / Cirugía Menor (Licencia)</option>
+              <option value="imagen-rayosx">Diagnóstico por Imagen / Rayos X (NOM-229)</option>
+              <option value="comercio">Comercio / Franquicia / Showroom</option>
+            </select>
+          </div>
+          <div>
+            <label>Superficie Total (m²)</label>
+            <input type="number" id="metros" value="160" min="20">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Nivel / Piso del Inmueble</label>
+            <select id="nivel">
+              <option value="pb">Planta Baja (Acceso directo a calle)</option>
+              <option value="alto-elevador">Nivel Superior con Elevador Camillero</option>
+              <option value="alto-sin-elevador">Nivel Superior SIN Elevador (Solo escaleras)</option>
+            </select>
+          </div>
+          <div>
+            <label>Estado Actual del Local</label>
+            <select id="estado">
+              <option value="obra-gris">Obra Gris (Puntas de servicio)</option>
+              <option value="adecuado">Previamente adecuado (Requiere demolición)</option>
+            </select>
+          </div>
+        </div>
+
+        <span class="section-tag">Checklist de Infraestructura Crítica (Marcar lo que SÍ cumple)</span>
+        <div class="check-list">
+          <label class="check-item">
+            <input type="checkbox" id="chk-electrica" checked>
+            <span><strong>Acometida Eléctrica:</strong> Capacidad trifásica suficiente (o factibilidad CFE) para equipos médicos y aire acondicionado.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-hidro" checked>
+            <span><strong>Red Hidrosanitaria:</strong> Bajadas de drenaje y alimentación de agua accesibles para lavabos en cada consultorio/área.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-hvac" checked>
+            <span><strong>Ventilación y HVAC:</strong> Factibilidad para instalar condensadoras en azotea/patio y extracción independiente en sanitarios/RPBI.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-accesibilidad" checked>
+            <span><strong>Accesibilidad Universal:</strong> Ruta sin escalones o posibilidad de rampa reglamentaria y ancho de puertas ≥ 0.90 m (NOM-005).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-rpbi" checked>
+            <span><strong>Área RPBI y Flujos:</strong> Espacio ventilado para almacén temporal de residuos peligrosos (RPBI) sin cruzar áreas limpias.</span>
+          </label>
+        </div>
+
+        <span class="section-tag">Notas de Campo del Arquitecto</span>
+        <textarea id="notas" rows="3" placeholder="Ej. Se requiere solicitar ampliación de carga de 15 a 30 kVA ante CFE; losa permite paso de instalaciones..."></textarea>
+
+        <button type="button" class="btn" onclick="generarDictamen()">Actualizar Dictamen Técnico</button>
+      </div>
+      <!-- Columna Derecha: Dictamen Ejecutivo en Tiempo Real -->
+      <div class="panel report-sticky" id="reporte">
+              <!-- Columna Derecha: Dictamen Ejecutivo en Tiempo Real -->
+      <div class="panel report-sticky" id="reporte">
+        <div class="report-letterhead">
+          <div class="letterhead-brand">
+            <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://w3.org">
+              <circle cx="60" cy="60" r="56" fill="#2A2A2A"/>
+              <g stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <polygon points="60,55 104,55 108,60 60,60"/>
+                <polygon points="60,60 108,60 104,65 60,65"/>
+                <polygon points="104,55 108,60 104,65 100,60"/>
+                <polygon points="30,55 56,55 59,60 27,60"/>
+                <polygon points="27,60 59,60 56,65 30,65"/>
+                <polygon points="30,55 27,60 30,65 33,60"/>
+                <polygon points="56,58 31,18 36,15 60,55"/>
+                <polygon points="60,55 36,15 41,18 63,53"/>
+                <polygon points="31,18 36,15 41,18 36,21"/>
+                <polygon points="60,65 76,88 71,91 56,67"/>
+                <polygon points="63,63 79,86 76,88 60,65"/>
+                <polygon points="71,91 76,88 79,86 74,89"/>
+                <polygon points="60,55 72,36 77,39 64,58"/>
+                <polygon points="56,53 68,34 72,36 60,55"/>
+                <polygon points="68,34 72,36 77,39 73,37"/>
+                <polygon points="56,60 31,102 36,105 60,63"/>
+                <polygon points="60,63 36,105 41,102 64,65"/>
+                <polygon points="31,102 36,105 41,102 36,99"/>
+              </g>
+            </svg>
+            <div>
+              <strong>CRUCE ESTUDIO</strong>
+              <span>Arquitectura, Coordinación BIM y Obra</span>
+            </div>
+          </div>
+          <div class="letterhead-meta">
+            <span>cruceestudio.mx</span>
+            <span>info@cruceestudio.mx</span>
+          </div>
+        </div>
+
+        <h2>Dictamen Técnico de Viabilidad</h2>
+
+        <div id="semaforo" class="status-badge status-ok">VIABLE PARA CONTRATACIÓN</div>
+        
+        <p id="resumen-cabecera" style="font-size: 0.9rem; color: var(--muted);">
+          Proyecto: <strong>Sin definir</strong> · 160 m²<br>
+          Responsable: Arq. Angel Rivero Moreno
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <strong id="kpi-costo">$2,560,000 MXN</strong>
+            <span>Inversión paramétrica estimada (Obra + MEP)</span>
+          </div>
+          <div class="kpi">
+            <strong id="kpi-tiempo">11 a 14 semanas</strong>
+            <span>Ruta crítica total (Proyecto + Obra)</span>
+          </div>
+        </div>
+
+        <div class="alerts-box">
+          <strong>Hallazgos Normativos y Técnicos (COFEPRIS / MEP):</strong>
+          <ul id="lista-hallazgos">
+            <li>El inmueble cumple con las condiciones base para iniciar Proyecto Ejecutivo y trámite ante COFEPRIS.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem;">
+          <strong>Observaciones en sitio:</strong>
+          <p id="texto-notas" style="color: var(--muted); margin-top: 0.25rem;">Sin observaciones adicionales registradas.</p>
+        </div>
+
+        <button type="button" class="btn btn-outline no-print" onclick="window.print()">Exportar Dictamen a PDF / Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generarDictamen() {
+      const cliente = document.getElementById("cliente").value.trim() || "Inmueble en Evaluación";
+      const arquitecto = document.getElementById("arquitecto").value;
+      const giro = document.getElementById("giro").value;
+      const metros = parseFloat(document.getElementById("metros").value) || 100;
+      const nivel = document.getElementById("nivel").value;
+      const estado = document.getElementById("estado").value;
+      const notas = document.getElementById("notas").value.trim();
+
+      const okElectrica = document.getElementById("chk-electrica").checked;
+      const okHidro = document.getElementById("chk-hidro").checked;
+      const okHvac = document.getElementById("chk-hvac").checked;
+      const okAccesibilidad = document.getElementById("chk-accesibilidad").checked;
+      const okRpbi = document.getElementById("chk-rpbi").checked;
+
+      let hallazgos = [];
+      let nivelRiesgo = 0; // 0 = Viable, 1 = Condicionado, 2 = Crítico/No Viable
+      let costoM2 = 15500; // Costo base paramétrico MXN/m2
+
+      // Reglas Normativas COFEPRIS e Infraestructura
+      if (giro === "clinica-ambulatoria" || giro === "imagen-rayosx") {
+        costoM2 += 4500;
+        hallazgos.push("Requiere Licencia Sanitaria COFEPRIS (tiempo estimado de gestión: 4 a 6 semanas adicionales).");
+      }
+      if (giro === "imagen-rayosx") {
+        costoM2 += 3000;
+        hallazgos.push("Obligatorio cálculo de blindaje plomado y memoria analítica conforme a NOM-229-SSA1.");
+      }
+
+      if (nivel === "alto-sin-elevador" && giro !== "comercio") {
+        nivelRiesgo = 2;
+        hallazgos.push("ALERTA CRÍTICA (NOM-005): Nivel superior sin elevador impide accesibilidad universal para pacientes. No firmar renta sin solución mecánica.");
+      }
+
+      if (!okAccesibilidad && giro !== "comercio") {
+        nivelRiesgo = Math.max(nivelRiesgo, 2);
+        hallazgos.push("ALERTA CRÍTICA: Incumplimiento de accesibilidad universal (rampas/anchos de puerta). Riesgo de rechazo en verificación COFEPRIS.");
+      }
+
+      if (!okElectrica) {
+        nivelRiesgo = Math.max(nivelRiesgo, 1);
+        costoM2 += 1800;
+        hallazgos.push("Acometida eléctrica insuficiente: Se requiere trámite de aumento de carga o subestación ante CFE (sumar 4 a 6 semanas).");
+      }
+
+      if (!okHidro) {
+        nivelRiesgo = Math.max(nivelRiesgo, 1);
+        costoM2 += 1200;
+        hallazgos.push("Infraestructura hidrosanitaria limitada: Se requerirá ranurado en losa o bombeo sanitario para cumplir lavabos por consultorio.");
+      }
+
+      if (!okHvac) {
+        nivelRiesgo = Math.max(nivelRiesgo, 1);
+        costoM2 += 1100;
+        hallazgos.push("Restricción de HVAC: Validar permiso de administración del edificio para trayectorias de ductos y condensadoras.");
+      }
+
+      if (!okRpbi && giro !== "comercio") {
+        nivelRiesgo = Math.max(nivelRiesgo, 1);
+        hallazgos.push("Sin cuarto RPBI definido: Debe destinarse área exclusiva con ventilación y acabado lavable antes de aprobar layout.");
+      }
+
+      if (estado === "adecuado") {
+        costoM2 += 1500;
+        hallazgos.push("Considerar partida adicional de demoliciones, desmantelamiento y retiro de escombro.");
+      }
+
+      if (hallazgos.length === 0) {
+        hallazgos.push("El inmueble cumple con los parámetros físicos y normativos base para iniciar Proyecto Ejecutivo y licitación directa.");
+      }
+
+      // Cálculo de presupuesto y tiempos realistas
+      const inversionTotal = Math.round((metros * costoM2) / 10000) * 10000;
+      const semanasMin = Math.max(9, Math.round(metros / 25) + 5);
+      const semanasMax = semanasMin + 3;
+
+      // Actualizar interfaz
+      const semaforo = document.getElementById("semaforo");
+      semaforo.className = "status-badge";
+      if (nivelRiesgo === 0) {
+        semaforo.classList.add("status-ok");
+        semaforo.textContent = "VIABLE · RECOMENDADO FIRMAR RENTA";
+      } else if (nivelRiesgo === 1) {
+        semaforo.classList.add("status-warn");
+        semaforo.textContent = "VIABLE CON ADECUACIONES MEP / GESTORÍA";
+      } else {
+        semaforo.classList.add("status-danger");
+        semaforo.textContent = "NO VIABLE · FRENAR FIRMA DE CONTRATO";
+      }
+
+      document.getElementById("resumen-cabecera").innerHTML = 
+        `Proyecto: <strong>${cliente}</strong> · ${metros} m²<br>Responsable: ${arquitecto}`;
+      document.getElementById("kpi-costo").textContent = 
+        `$${inversionTotal.toLocaleString("es-MX")} MXN`;
+      document.getElementById("kpi-tiempo").textContent = 
+        `${semanasMin} a ${semanasMax} semanas`;
+
+      const lista = document.getElementById("lista-hallazgos");
+      lista.innerHTML = hallazgos.map(item => `<li>${item}</li>`).join("");
+
+      document.getElementById("texto-notas").textContent = 
+        notas || "Sin observaciones adicionales registradas.";
+    }
+
+    // Ejecutar cálculo inicial al abrir
+    generarDictamen();
+  </script>
+</body>
+</html>
